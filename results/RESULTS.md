@@ -93,7 +93,7 @@ File: `table1_radii_gamma.csv` (5 x 10^6 scenarios per nu).
 | 3 | 0.105888 / 0.105888 | 0.99397 / 0.993968 | 0.99434 / 0.994337 | reproduced |
 | 5 | 0.092686 / 0.092686 | 0.99536 / 0.995360 | 0.99567 / 0.995661 | reproduced |
 | 10 | 0.073546 / 0.073546 | 0.99706 / 0.997057 | 0.99727 / 0.997268 | reproduced |
-| 20 | 0.056070 / 0.056070 | 0.99828 / 0.998274 | 0.99842 / 0.998412 | reproduced |
+| 20 | 0.056070 / 0.056070 | 0.99828 / 0.998273 | 0.99842 / 0.998412 | reproduced |
 
 Internal consistency: gamma_hidden = 1 - epsilon^2/(2(1-p)) holds to 6 decimals (`gamma_hidden_identity`); gamma* from eq. (33) equals the bisection solution of eq. (32) (`gamma_star_bisection`); gamma_hidden - gamma* in (1.4e-4, 3.7e-4) < 4e-4 for every row; epsilon decreases in nu. Seed sensitivity (`table_seed_sensitivity.csv`, nu = 20, eight base seeds 45-52): epsilon in [0.05595, 0.05612], gamma* in [0.998271, 0.998281], so the Monte Carlo error is about 1e-4 in epsilon and 5e-6 in gamma*.
 
@@ -143,12 +143,11 @@ Files: `exp9_configs.csv` (540 rows: marginals U(0,1), Exp(1), Bernoulli(0.05); 
 ## Deviations from the paper
 
 - Choices the paper leaves open (illustrative, listed in `src/config.py`): marginal parameters, Gaussian equicorrelation 0.3 / 0.5, Clayton theta = 2, Bernoulli p = 0.05 for Experiments 1 and 9, Monte Carlo sizes (10^6 for Experiments 1-3 and 9), simulation grid for the thresholds of the conditional-copula check.
-- Proposition 6 construction: in V_i = gamma U_i^c 1_{A^c} + (gamma + (1-gamma) F_i(U_i)) 1_A the function F_i is implemented as the conditional cdf of U_i given A (the rank of U_i within A), which makes V_i uniform on A as required by Lemma 4 (iv); the unconditional marginal cdf would not give uniform V_i unless U is independent of A.
+- Proposition 6 construction: on a finite sample, U is replaced by rank pseudo-observations rank/(N+1) and, on A, gamma + (1-gamma) F_i(U_i) by (N_c + rank within A)/(N+1) (N_c = |A^c|), with F_i the conditional cdf of U_i given A; this makes V >= U hold exactly and V_i uniform on A as in Lemma 4 (iv). The theory assumes an atomless space, so finite-sample checks hold up to discretisation error.
 - Pearson bound of Example 18 (ii): the bound is attained for a comonotonic tail copula (cor(Z_i, Z_j) = 1). For a countermonotonic tail, cor(Z_i, Z_j) = 1 - pi^2/6 for exponential marginals (not -1), so the exponential-Pearson bound is sharp only on the positive side (Pearson/bound ratio 0.31–0.92 for countermonotonic tails).
 - Exact OT check of Experiment 3 uses 1500 points per configuration (n = 2 only).
 - Hidden-model brute-force check of Experiment 7 is done for n = 20 obligors (4 x 10^5 scenarios) instead of 500; the full-size model is evaluated at count level (P(S = n), W2 via eq. (20)).
-- Seeds are not given in the paper; base seed 45 with seed 45 + row index for the credit tables (the authors' published code follows this convention). The paper does not state the number of simulations of Table 3; 5 x 10^6 was used.
-- Authors' code versus paper: the authors' code rounds gamma up to five decimals when reporting; unrounded values are given here, which explains differences in the last digit of gamma*, gamma_hidden (< 1e-5).
+- Seeds are not given in the paper; base seed 45 is used, with seed 45 + row index for the credit tables, so each row has its own simulation as in the paper. The paper does not state the number of simulations of Table 3; 5 x 10^6 was used. Table 1/2 values coincide with the paper to 4-6 digits; the seed-to-seed spread (Experiment 5) is of the order 1e-4 in epsilon, so agreement to this precision is consistent with identical simulation streams, which is not claimed to be guaranteed by the paper.
 - Paper's data source: none (synthetic simulation); same here. No market data series differ in source.
 
 ## Not reproduced
