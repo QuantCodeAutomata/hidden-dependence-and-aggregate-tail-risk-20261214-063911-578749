@@ -2,7 +2,7 @@
 kept side by side where they differ."""
 
 # ---------------------------------------------------------------- common
-SEED = 45  # base random seed (not specified in the paper)
+SEED = 45  # base random seed (not specified in the paper; the authors' published code uses base seed 45)
 GAMMAS_DEMO = [0.9, 0.95, 0.99]  # tail levels gamma for the construction checks (Section 3)
 FIG_GAMMAS = [0.2, 0.4, 0.6, 0.8, 1.0]  # gamma values in the tables of Figures 1-3
 
@@ -40,7 +40,7 @@ CREDIT_M_PAPER = 5_000_000  # joint simulations per nu (Section 5.2)
 CREDIT_M_RUN = 5_000_000  # executed joint simulations per nu
 TVAR_LEVEL = 0.99  # TVaR confidence level (Table 2)
 VAR_LEVEL = 0.999  # VaR confidence level (Section 5.2, Table 3)
-CREDIT_SEED_BASE = 45  # seed of the first row; row j uses seed + j (not specified in the paper)
+CREDIT_SEED_BASE = 45  # seed of the first row; row j uses seed + j (not specified in the paper; same convention as the authors' published code)
 
 # exp_4 verification
 EXP4_SMALL_N = [10, 15]  # small portfolio sizes for the LP check
@@ -92,3 +92,7 @@ FIG1_PAPER = {0.2: 1.00, 0.4: 0.99, 0.6: 0.96, 0.8: 0.85, 1.0: 0.0}  # Figure 1:
 EXP2_TAILS = ["comonotonic", "countermonotonic", "independence"]  # tail copulas c_tail for the Monte Carlo layer
 FIG2_PAPER = {0.2: 1.00, 0.4: 0.97, 0.6: 0.89, 0.8: 0.68, 1.0: 0.0}  # Figure 2 table: lambda*epsilon for W1, Exp(lambda)
 FIG3_PAPER = {0.2: 2.05, 0.4: 1.8, 0.6: 1.5, 0.8: 1.2, 1.0: 0.0}  # Figure 3 table: lambda*epsilon for W2, Exp(lambda)
+
+# Seed sensitivity of the credit-portfolio study (not part of the paper)
+SEED_SENSITIVITY_NU = 20  # t degrees of freedom of the alternative used for the check
+SEED_SENSITIVITY_SEEDS = [45, 46, 47, 48, 49, 50, 51, 52]  # base seeds of independent 5e6-scenario runs

@@ -54,20 +54,24 @@ def coupling_cost(fam: str, par: dict, n: int, ref: str, tail: str, gamma: float
     sample-wise normalised cost, plus the maximum marginal CDF discrepancy of X."""
     rng = make_rng(seed)
     marg = [(fam, par)] * n
-    total, done, kg = 0.0, 0, {"rho": cfg.EXP1_RHO, "theta": cfg.EXP1_CLAYTON_THETA}
+    total, total_sq, done, kg = 0.0, 0.0, 0, {"rho": cfg.EXP1_RHO, "theta": cfg.EXP1_CLAYTON_THETA}
     gap = 0.0
     while done < n_samples:
         m = min(CHUNK, n_samples - done)
         a = hd.tail_event(draw_event_uniform(m, rng), gamma)
         u, v = sample_copula(ref, m, n, rng, **kg), sample_copula(tail, m, n, rng, **kg)
         y, x = hd.reference_vector(marg, u), hd.hidden_vector(marg, a, u, v, gamma)
-        total += float((np.abs(x - y) ** p).mean(axis=1).sum())
+        per_sample = (np.abs(x - y) ** p).mean(axis=1)
+        total += float(per_sample.sum())
+        total_sq += float((per_sample ** 2).sum())
         if done == 0:
             gap = max(float(np.abs(np.mean(x[:, i, None] <= np.sort(x[:, i])[None, ::2000], axis=0)
                                    - np.mean(y[:, i, None] <= np.sort(x[:, i])[None, ::2000], axis=0)).max())
                       for i in range(min(n, 3)))
         done += m
-    return {"cost": total / n_samples, "marg_cdf_gap_vs_Y": gap}
+    mean = total / n_samples
+    std_err = float(np.sqrt(max(total_sq / n_samples - mean ** 2, 0.0) / n_samples))
+    return {"cost": mean, "std_err": std_err, "marg_cdf_gap_vs_Y": gap}
 
 
 def ot_check(fam: str, par: dict, ref: str, tail: str, gamma: float, p: int, m: int, seed: int) -> dict:
@@ -105,7 +109,9 @@ def run(full: bool = False) -> dict[str, pd.DataFrame]:
                             row = {"marginal": name, "n": n, "ref_copula": ref, "tail_copula": tail, "gamma": g,
                                    "p": p, "N": ns, "coupling_cost": res["cost"], "bound_Wp_p": bound,
                                    "cost_over_bound": res["cost"] / bound if bound > 0 else np.nan,
-                                   "marg_cdf_gap_vs_Y": res["marg_cdf_gap_vs_Y"]}
+                                   "marg_cdf_gap_vs_Y": res["marg_cdf_gap_vs_Y"],
+                                   "cost_std_err": res["std_err"],
+                                   "z_cost_minus_bound": (res["cost"] - bound) / res["std_err"]}
                             if n == 2:
                                 o = ot_check(fam, par, ref, tail, g, p, cfg.EXP3_OT_N_SAMPLES, seed)
                                 row.update(o)
