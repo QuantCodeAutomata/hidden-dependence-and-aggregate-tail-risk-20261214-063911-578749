@@ -1,0 +1,67 @@
+"""All experiment parameters (module-level variables). Paper values and executed values are
+kept side by side where they differ."""
+
+# ---------------------------------------------------------------- common
+SEED = 45  # base random seed (not specified in the paper)
+GAMMAS_DEMO = [0.9, 0.95, 0.99]  # tail levels gamma for the construction checks (Section 3)
+GAMMA_GRID_FIG = [0.2, 0.4, 0.6, 0.8, 1.0]  # gamma values in the tables of Figures 1-3
+
+# ---------------------------------------------------------------- exp_1 (Section 3, Prop. 6, Cor. 7, 9)
+EXP1_N_SAMPLES_PAPER = 1_000_000  # Monte Carlo sample size N (>= 10^6 suggested)
+EXP1_N_SAMPLES_RUN = 1_000_000  # executed sample size
+EXP1_DIMS = [2, 3, 5]  # portfolio dimensions n
+EXP1_RHO = 0.3  # Gaussian reference equicorrelation (illustrative, not specified in the paper)
+EXP1_CLAYTON_THETA = 2.0  # Clayton parameter (illustrative, not specified in the paper)
+EXP1_BERNOULLI_P = 0.05  # Bernoulli marginal parameter (illustrative; requires gamma > 1 - p)
+EXP1_TOL = 1e-9  # tolerance for sample-wise inequalities
+
+# ---------------------------------------------------------------- exp_2 (Section 4.1, Examples 18-20, Fig. 1)
+EXP2_N_SAMPLES_PAPER = 1_000_000  # Monte Carlo sample size
+EXP2_N_SAMPLES_RUN = 1_000_000  # executed sample size
+EXP2_BERNOULLI_P = [0.01, 0.05, 0.1]  # Bernoulli success probabilities (illustrative)
+EXP2_GAUSS_RHO = [0.1, 0.5]  # Gaussian reference correlations (illustrative)
+EXP2_EPSILONS = [0.01, 0.05, 0.1, 0.25]  # tolerances epsilon for the epsilon -> minimal gamma maps
+EXP2_GAMMAS_MC = [0.6, 0.8, 0.9, 0.95, 0.99]  # gamma values for the Monte Carlo layer
+
+# ---------------------------------------------------------------- exp_3 (Section 4.2, Examples 21-22, Figs 2-3)
+EXP3_N_SAMPLES_PAPER = 1_000_000  # Monte Carlo sample size
+EXP3_N_SAMPLES_RUN = 1_000_000  # executed sample size
+EXP3_DIMS = [2, 10, 100]  # dimensions n for the coupling-cost check
+EXP3_BERNOULLI_P = [0.01, 0.05]  # Bernoulli parameters
+EXP3_GAMMAS_MC = [0.2, 0.4, 0.6, 0.8, 0.95]  # gamma values for the Monte Carlo coupling check
+EXP3_OT_N_SAMPLES = 1500  # sample size for the exact OT check (n = 2, POT)
+
+# ---------------------------------------------------------------- Sections 4.3 and 5 (exp_4 - exp_8)
+CREDIT_N = 500  # number of loans (Section 5.2)
+CREDIT_P = 0.01  # marginal one-year default probability (Section 5.2)
+CREDIT_RHO = 0.10  # asset correlation, Gaussian reference and t alternatives (Section 5.2)
+CREDIT_NUS = [3, 5, 10, 20]  # degrees of freedom of the t-copula alternatives (Table 1)
+CREDIT_M_PAPER = 5_000_000  # joint simulations per nu (Section 5.2)
+CREDIT_M_RUN = 5_000_000  # executed joint simulations per nu
+TVAR_LEVEL = 0.99  # TVaR confidence level (Table 2)
+VAR_LEVEL = 0.999  # VaR confidence level (Section 5.2, Table 3)
+CREDIT_SEED_BASE = 45  # seed of the first row; row j uses seed + j (not specified in the paper)
+
+# exp_4 verification
+EXP4_SMALL_N = [10, 15]  # small portfolio sizes for the LP check
+EXP4_BENCH_N = [100, 500, 50000]  # portfolio sizes for runtime benchmark
+EXP4_BENCH_SCENARIOS = 20_000  # scenarios for the benchmark
+EXP4_VERIFY_SCENARIOS = 400_000  # scenarios for the simulation-vs-brute-force comparison
+EXP4_BRUTE_N = 100  # portfolio size for the brute-force comparison
+EXP4_COUPLING_SAMPLES = 200_000  # samples of the explicit coupling of the proof
+
+# exp_8 (Table 3)
+LARGE_N = 50_000  # number of obligors (Table 3)
+LARGE_P = [0.0075, 0.01, 0.0125]  # default probabilities (Table 3)
+LARGE_RHO = [0.202475, 0.192784, 0.184231]  # CRR Article 153 asset correlations R(p) (Table 3)
+LARGE_NU = 20  # t-copula degrees of freedom (Table 3)
+LARGE_M_PAPER = 5_000_000  # not stated in the paper; the n = 500 study uses 5 million
+LARGE_M_RUN = 5_000_000  # executed simulations per row
+
+# exp_9 (Theorem 25)
+EXP9_N_SAMPLES_PAPER = 1_000_000  # Monte Carlo sample size
+EXP9_N_SAMPLES_RUN = 1_000_000  # executed sample size
+EXP9_DIMS = [2, 5, 10]  # dimensions n
+EXP9_GAMMAS = [0.9, 0.95, 0.99]  # tail levels
+EXP9_THETAS = [0.0, 0.25, 0.5, 0.75, 1.0]  # mixture weights
+EXP9_RHO = 0.5  # Gaussian reference correlation (illustrative)
