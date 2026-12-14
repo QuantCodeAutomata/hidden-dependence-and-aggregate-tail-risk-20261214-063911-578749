@@ -1,0 +1,5 @@
+nu,critical_radius,slope,plateau,plateau_reached_at_critical
+3,0.018728062,25000,500,True
+5,0.018729542,25000,500,True
+10,0.018729627,25000,500,True
+20,0.01872501,25000,500,True

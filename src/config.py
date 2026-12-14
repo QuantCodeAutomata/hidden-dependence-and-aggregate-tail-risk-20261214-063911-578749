@@ -65,3 +65,16 @@ EXP9_DIMS = [2, 5, 10]  # dimensions n
 EXP9_GAMMAS = [0.9, 0.95, 0.99]  # tail levels
 EXP9_THETAS = [0.0, 0.25, 0.5, 0.75, 1.0]  # mixture weights
 EXP9_RHO = 0.5  # Gaussian reference correlation (illustrative)
+
+# paper values for Tables 1-3 (used only for the comparison columns of results/RESULTS.md)
+TABLE1_PAPER = {3: (0.105888, 0.99397, 0.99434), 5: (0.092686, 0.99536, 0.99567),
+                10: (0.073546, 0.99706, 0.99727), 20: (0.056070, 0.99828, 0.99842)}  # nu: (epsilon, gamma*, gamma_hidden)
+TABLE2_PAPER = {3: (31.7985, 150.4661, 312.1041), 5: (31.7615, 113.2292, 246.5297),
+                10: (31.7593, 76.5922, 166.9837), 20: (31.8748, 55.5834, 110.4697)}  # nu: (TVaR Y, TVaR X, worst case)
+TABLE3_PAPER = {0.0075: (0.045415, 0.99879, 6104, 8.2185), 0.01: (0.050130, 0.99851, 7048, 7.1290),
+                0.0125: (0.054127, 0.99824, 7772, 6.4304)}  # p: (epsilon, gamma*, VaR Y, ratio)
+
+# exp_7 (Theorem 27, Section 5.2)
+EXP7_HIDDEN_CHECK_N = 20  # per-obligor brute-force check of the hidden model: portfolio size (reduced from 500)
+EXP7_HIDDEN_CHECK_SCENARIOS = 400_000  # scenarios of the brute-force check
+VAR_PAPER = {"var_Y": 41, "var_X_t20": 76, "worst_case": 500}  # Section 5.2
