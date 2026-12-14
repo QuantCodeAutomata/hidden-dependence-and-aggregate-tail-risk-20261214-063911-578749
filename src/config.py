@@ -4,7 +4,7 @@ kept side by side where they differ."""
 # ---------------------------------------------------------------- common
 SEED = 45  # base random seed (not specified in the paper)
 GAMMAS_DEMO = [0.9, 0.95, 0.99]  # tail levels gamma for the construction checks (Section 3)
-GAMMA_GRID_FIG = [0.2, 0.4, 0.6, 0.8, 1.0]  # gamma values in the tables of Figures 1-3
+FIG_GAMMAS = [0.2, 0.4, 0.6, 0.8, 1.0]  # gamma values in the tables of Figures 1-3
 
 # ---------------------------------------------------------------- exp_1 (Section 3, Prop. 6, Cor. 7, 9)
 EXP1_N_SAMPLES_PAPER = 1_000_000  # Monte Carlo sample size N (>= 10^6 suggested)
@@ -78,3 +78,17 @@ TABLE3_PAPER = {0.0075: (0.045415, 0.99879, 6104, 8.2185), 0.01: (0.050130, 0.99
 EXP7_HIDDEN_CHECK_N = 20  # per-obligor brute-force check of the hidden model: portfolio size (reduced from 500)
 EXP7_HIDDEN_CHECK_SCENARIOS = 400_000  # scenarios of the brute-force check
 VAR_PAPER = {"var_Y": 41, "var_X_t20": 76, "worst_case": 500}  # Section 5.2
+
+# exp_1 grid (Section 3)
+EXP1_MARGINALS = {"exp": [("exp", {"lam": 1.0})], "uniform": [("uniform", {"a": 0.0, "b": 1.0})],
+                  "bernoulli": [("bernoulli", {"p": EXP1_BERNOULLI_P})]}  # marginal families mu_i (iid across i)
+EXP1_REF_COPULAS = ["independence", "gaussian", "clayton"]  # reference copulas c
+EXP1_TAIL_COPULAS = ["independence", "comonotonic", "countermonotonic"]  # tail copulas (countermonotonic only n = 2)
+EXP1_N_THRESHOLDS = 300  # threshold vectors a for the conditional-copula check of Definition 3
+EXP1_ALPHAS_VAR = [0.5, 0.8]  # alpha < gamma for eq. (37) / Lemma 2 c)
+
+# exp_2 / exp_3 figure tables
+FIG1_PAPER = {0.2: 1.00, 0.4: 0.99, 0.6: 0.96, 0.8: 0.85, 1.0: 0.0}  # Figure 1: lambda-free Pearson bound (Example 18 (ii))
+EXP2_TAILS = ["comonotonic", "countermonotonic", "independence"]  # tail copulas c_tail for the Monte Carlo layer
+FIG2_PAPER = {0.2: 1.00, 0.4: 0.97, 0.6: 0.89, 0.8: 0.68, 1.0: 0.0}  # Figure 2 table: lambda*epsilon for W1, Exp(lambda)
+FIG3_PAPER = {0.2: 2.05, 0.4: 1.8, 0.6: 1.5, 0.8: 1.2, 1.0: 0.0}  # Figure 3 table: lambda*epsilon for W2, Exp(lambda)
